@@ -1,0 +1,196 @@
+#include <iostream>
+#include <string>
+using namespace std;
+class Motherboard
+{
+  string model;
+
+public:
+  Motherboard()
+  {
+    model = "";
+  }
+  Motherboard(string m)
+  {
+    model = m;
+  }
+  void Show()
+  {
+    cout << "Motherboard: " << model << endl;
+  }
+};
+class CPU
+{
+  string model;
+  int cores;
+
+public:
+  CPU()
+  {
+    model = " ";
+    cores = 1;
+  }
+  CPU(string n, int c)
+  {
+    model = n;
+    cores = c;
+  }
+  void Show() const
+  {
+    cout << "CPU model: " << model << "; Cores: " << cores << endl;
+  }
+};
+class RAM
+{
+  int capacity;
+  string type;
+
+public:
+  RAM()
+  {
+    capacity = 5;
+    type = "";
+  }
+  RAM(int c, string t)
+  {
+    capacity = c;
+    type = t;
+  }
+  void Show() const
+  {
+    cout << "RAM: " << capacity << " GB" << endl;
+    cout << "RType: " << type << endl;
+  }
+};
+class GPU
+{
+  string model;
+  int vram;
+
+public:
+  GPU()
+  {
+    model = "";
+    vram = 3;
+  }
+  GPU(string m, int vr)
+  {
+    model = m;
+    vram = vr;
+  }
+  void Show() const
+  {
+    cout << "GPU: " << model << endl;
+    cout << "VRAM: " << vram << " GB" << endl;
+  }
+};
+class Peripheral
+{
+  string name;
+
+public:
+  Peripheral(string n)
+  {
+    name = n;
+  }
+  string GetName() const
+  {
+    return name;
+  }
+  void Connect()
+  {
+    cout << name << " connected." << endl;
+  }
+  void Disconnect()
+  {
+    cout << name << " disconnected." << endl;
+  }
+};
+class Laptop
+{
+  CPU cpu;
+  RAM ram;
+  GPU gpu;
+  Motherboard mb; // composition
+
+  Peripheral *tablet;
+  Peripheral *keyboard;
+  Peripheral *printer; // agregation
+public:
+  Laptop(CPU c, RAM r, GPU g, Motherboard b)
+  {
+    cpu = c;
+    ram = r;
+    gpu = g;
+    mb = b;
+    tablet = nullptr;
+    keyboard = nullptr;
+    printer = nullptr;
+  }
+  void ConnectTablet(Peripheral *t)
+  {
+    tablet = t;
+    tablet->Connect();
+  }
+  void ConnectKeyboard(Peripheral *k)
+  {
+    keyboard = k;
+    keyboard->Connect();
+  }
+  void ConnectPrinter(Peripheral *p)
+  {
+    printer = p;
+    printer->Connect();
+  }
+  void DisconnectAll()
+  {
+    cout << "Disconnecting all.." << endl;
+    if (tablet != nullptr)
+    {
+      tablet->Disconnect();
+    }
+    if (keyboard != nullptr)
+    {
+      keyboard->Disconnect();
+    }
+    if (printer != nullptr)
+    {
+      printer->Disconnect();
+    }
+    tablet = nullptr;
+    keyboard = nullptr;
+    printer = nullptr;
+  }
+  void ShowInfo()
+  {
+    cout << "---Laptop--- " << endl;
+    cpu.Show();
+    ram.Show();
+    gpu.Show();
+    mb.Show();
+    cout << endl;
+  }
+};
+int main()
+{
+  CPU cpu("Intel Core i7", 8);
+  RAM ram(16, "DDR4");
+  GPU gpu("NVIDIA RTX 3060", 6);
+  Motherboard mb("B560");
+
+  Laptop laptop(cpu, ram, gpu, mb);
+
+  laptop.ShowInfo();
+  Peripheral tablet(" Tablet");
+  Peripheral keyboard(" Keyboard");
+  Peripheral printer(" Printer");
+
+  laptop.ConnectTablet(&tablet);
+  laptop.ConnectKeyboard(&keyboard);
+  laptop.ConnectPrinter(&printer);
+
+  laptop.DisconnectAll();
+
+  Peripheral newKeyboard("New Keyboard");
+  laptop.ConnectKeyboard(&newKeyboard);
+}
